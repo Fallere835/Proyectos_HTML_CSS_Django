@@ -1,0 +1,1243 @@
+\documentclass[11pt,a4paper]{article}
+% Documento autocontenido: compila directamente con pdflatex (local o en Overleaf).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{left=2.1cm,right=2.1cm,top=2.1cm,bottom=2.1cm,headheight=15pt,headsep=14pt}
+\usepackage{xcolor,booktabs,tabularx,array,longtable,enumitem,listings,fancyhdr,hyperref,tikz,tcolorbox}
+\usetikzlibrary{arrows.meta,babel,positioning}
+\tcbuselibrary{breakable}
+
+% Paleta institucional Universidad de Los Lagos
+\definecolor{azul}{HTML}{174B68}
+\definecolor{acento}{HTML}{087F8C}
+\definecolor{suave}{HTML}{F0F6F8}
+\definecolor{gris}{HTML}{4B5860}
+\definecolor{alertaFondo}{HTML}{FFF8E6}
+\definecolor{alertaBorde}{HTML}{B87A00}
+\definecolor{verdeFondo}{HTML}{EAF6EE}
+\definecolor{verdeBorde}{HTML}{1E6B34}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=acento,
+  linkcolor=azul,
+  pdfauthor={Felipe Antonio Olivares Acuña},
+  pdftitle={Guía de Clase: Tres proyectos conectados con HTML, CSS y Django},
+  pdflang={es-CL}
+}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,itemsep=3pt,topsep=4pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Cajas pedagógicas
+\newtcolorbox{nota}[1]{
+  colback=suave,colframe=azul,boxrule=.6pt,arc=1mm,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,title={#1},fonttitle=\bfseries,breakable
+}
+\newtcolorbox{alerta}[1]{
+  colback=alertaFondo,colframe=alertaBorde,boxrule=.6pt,arc=1mm,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,title={#1},fonttitle=\bfseries,coltitle=white,breakable
+}
+\newtcolorbox{comprobacion}[1]{
+  colback=verdeFondo,colframe=verdeBorde,boxrule=.6pt,arc=1mm,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,title={#1},fonttitle=\bfseries,breakable
+}
+
+% Estilo para bloques de código con soporte completo para español
+\lstdefinestyle{base}{
+  basicstyle=\ttfamily\fontsize{8.3}{10.4}\selectfont,
+  backgroundcolor=\color{suave},
+  frame=single,
+  rulecolor=\color{azul!25},
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  framesep=6pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  tabsize=4,
+  aboveskip=7pt,
+  belowskip=7pt,
+  numbers=left,
+  numberstyle=\tiny\color{gris},
+  numbersep=7pt,
+  keywordstyle=\bfseries\color{azul},
+  commentstyle=\itshape\color{gris},
+  stringstyle=\color{acento},
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1
+    {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+    {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {—}{{---}}1
+}
+\lstdefinestyle{html}{style=base,language=HTML}
+\lstdefinestyle{css}{style=base,language={}}
+\lstdefinestyle{python}{style=base,language=Python}
+\lstdefinestyle{terminal}{style=base,language={},numbers=none}
+
+% Encabezados y pies de página
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul}\textbf{Universidad de Los Lagos}}
+\fancyhead[R]{\small\color{gris}Diseño y Programación Web}
+\fancyfoot[L]{\footnotesize\color{gris}Pedagogía en Matemática y Computación --- Guía de clase práctica}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+
+\begin{document}
+\shorthandoff{"}
+
+% ======================== PORTADA / ENCABEZADO ========================
+{\small\bfseries\color{acento}GUÍA DE CLASE Y MATERIAL DE ESTUDIO PARA ESTUDIANTES}\par\vspace{5pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{azul}De HTML puro a una aplicación web con Django}\par\vspace{6pt}
+{\large\color{gris}Tres proyectos progresivos unidos por un mismo ejemplo: \textbf{Biblioteca de Aula}}\par\vspace{6pt}
+{\small\textbf{Asignatura:} Diseño y Programación Web \quad|\quad \textbf{Carrera:} Pedagogía en Matemática y Computación}\par
+{\small\textbf{Docente:} Felipe Antonio Olivares Acuña \quad|\quad \textbf{Entorno:} Windows, VS Code, Python y SQLite}\par
+\vspace{6pt}{\color{acento}\hrule height 1.2pt}\vspace{8pt}
+
+\begin{nota}{¿Qué aprenderás hoy y qué incluye esta carpeta?}
+Esta guía acompaña tres proyectos reales que trabajan exactamente el mismo caso: una \textbf{Biblioteca de Aula} con libros de Matemática, Computación, Didáctica y Ciencias. Verás cómo evoluciona un mismo sitio desde un archivo \textbf{HTML} simple (\texttt{01\_solo\_html}), pasando por su diseño con \textbf{CSS} (\texttt{02\_html\_css}), hasta convertirse en una aplicación dinámica con \textbf{Django y SQLite} (\texttt{03\_app\_django}) que guarda, valida, filtra y elimina registros reales.
+\end{nota}
+
+\tableofcontents
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+% ======================== SECCIÓN 1 ========================
+\section{Panorama general: una misma idea en tres etapas}
+
+En clases anteriores trabajamos con \textbf{Python}, \textbf{Programación Orientada a Objetos (POO)} y bases de datos \textbf{SQLite}. Hoy daremos el salto completo hacia la web viendo con claridad qué hace cada tecnología y por qué se necesitan juntas.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,
+  caja/.style={draw=azul,fill=suave,rounded corners=2pt,text width=4.2cm,minimum height=1.75cm,align=center,inner sep=6pt}]
+  \node[caja] (p1) at (-5.1,0) {\textbf{Proyecto 01: Solo HTML}\\Estructura y contenido fijos.\\Sin estilos ni base de datos.};
+  \node[caja] (p2) at (0,0) {\textbf{Proyecto 02: HTML + CSS}\\Mismo contenido, ahora con\\diseño, colores y orden visual.};
+  \node[caja] (p3) at (5.1,0) {\textbf{Proyecto 03: Django + SQLite}\\Servidor Python que guarda,\\valida, filtra y actualiza datos.};
+  \draw[->,very thick,acento] (p1.east) -- (p2.west);
+  \draw[->,very thick,acento] (p2.east) -- (p3.west);
+\end{tikzpicture}
+\end{center}
+
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}p{3.0cm}p{3.0cm}Y@{}}\toprule
+\textbf{Carpeta} & \textbf{Tecnologías} & \textbf{Cómo se abre} & \textbf{Qué logra y qué le falta}\\\midrule
+\texttt{01\_solo\_html} & HTML5 puro & Doble clic en \texttt{index.html} & Muestra títulos, listas, tabla y formulario, pero sin diseño y sin guardar nada.\\
+\texttt{02\_html\_css} & HTML5 + CSS3 & Doble clic en \texttt{index.html} & Se ve profesional y legible, pero los libros siguen escritos a mano en el archivo.\\
+\texttt{03\_app\_django} & Python + Django + SQLite + HTML + CSS & Servidor local con \texttt{runserver} & Guarda libros reales en \texttt{db.sqlite3}, valida errores, filtra por área y permite borrar registros.\\\bottomrule
+\end{tabularx}
+
+\begin{alerta}{Importante: cero JavaScript y aclaración sobre librerías como Seaborn}
+\begin{itemize}
+  \item \textbf{En ninguno de los tres proyectos se utiliza JavaScript.} Todo lo que verás hoy (navegación, diseño visual, formularios, validaciones, filtros por área y borrado de registros) funciona exclusivamente con \textbf{HTML}, \textbf{CSS} y \textbf{Python/Django} en el servidor.
+  \item \textbf{¿Se usan librerías de Python como Seaborn para diseñar la página?} No. \textbf{CSS} se encarga del diseño visual de la interfaz web (colores, fuentes, tarjetas, botones, tablas). En cambio, \textbf{Seaborn} y \textbf{Matplotlib} son librerías de Python para crear \emph{gráficos estadísticos} a partir de datos, no para diseñar páginas HTML. En la Sección~\ref{sec:js-seaborn} explicamos esta diferencia en detalle y mostramos cómo podrían integrarse en el futuro sin usar JavaScript.
+  \item \textbf{Relación con tu proyecto individual:} la Biblioteca de Aula es un ejemplo de práctica para entender las piezas de Django; no es la solución del sistema de horarios docentes, pero usa exactamente los mismos fundamentos (modelos, formularios, vistas, rutas, plantillas y panel \texttt{/admin/}).
+\end{itemize}
+\end{alerta}
+
+\subsection{Cómo preparar tu carpeta de trabajo en VS Code}
+\begin{enumerate}
+  \item Descarga o copia la carpeta completa \texttt{Clase\_HTML\_CSS\_Django} en un lugar conocido (por ejemplo, tu Escritorio o Documentos).
+  \item Abre \textbf{Visual Studio Code}. Selecciona \textbf{Archivo > Abrir carpeta} y abre la carpeta \texttt{Clase\_HTML\_CSS\_Django} para ver las tres subcarpetas en el panel izquierdo.
+  \item Ten a mano un navegador web (Chrome, Edge o Firefox). Cada vez que edites un archivo, guarda con \textbf{Ctrl + S} y recarga la pestaña del navegador con \textbf{F5} (o \textbf{Ctrl + F5} si modificas CSS).
+\end{enumerate}
+
+% ======================== SECCIÓN 2 ========================
+\newpage
+\section{Proyecto 01: Página estática con solo HTML (\texttt{01\_solo\_html})}
+
+\subsection{¿Qué hace este proyecto y cómo abrirlo?}
+\textbf{HTML} (\emph{HyperText Markup Language}) no es un lenguaje de programación: es un \textbf{lenguaje de marcado}. Su trabajo es decirle al navegador \emph{qué es cada cosa} (un título principal, un párrafo, una lista, una tabla, un formulario), sin preocuparse todavía de colores ni estética.
+
+\textbf{Pasos para probarlo:}
+\begin{enumerate}
+  \item Entra a la carpeta \texttt{01\_solo\_html} y abre \texttt{index.html} en VS Code para leer su código.
+  \item En el Explorador de Windows, haz doble clic en \texttt{01\_solo\_html\textbackslash index.html} para abrirlo en tu navegador.
+  \item Observa cómo el navegador usa su estilo por defecto (fondo blanco, texto negro con fuente Times New Roman, enlaces azules subrayados).
+  \item Prueba llenar el formulario al final y presiona \textbf{Guardar libro}: verás que los datos solo aparecen en la barra de direcciones y \textbf{no se agregan a la tabla}.
+\end{enumerate}
+
+\subsection{Código completo de \texttt{01\_solo\_html/index.html}}
+\begin{lstlisting}[style=html,title={01\_solo\_html/index.html}]
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca de Aula — Solo HTML</title>
+</head>
+<body>
+    <header>
+        <p>Universidad de Los Lagos — Ejemplo 01 (Solo HTML)</p>
+        <h1>Biblioteca de Aula</h1>
+        <p>Catálogo de recursos educativos para Pedagogía en Matemática y Computación.</p>
+        <nav aria-label="Navegación principal">
+            <a href="#acerca">Acerca de</a> |
+            <a href="#catalogo">Catálogo</a> |
+            <a href="#registrar">Registrar libro</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="acerca">
+            <h2>¿Qué es esta biblioteca?</h2>
+            <p>
+                Esta página muestra una versión básica de nuestra biblioteca de aula.
+                Está construida únicamente con <strong>HTML</strong>, el lenguaje que define
+                la estructura y el significado del contenido.
+            </p>
+            <p>Las áreas disponibles en el catálogo son:</p>
+            <ul>
+                <li>Matemática</li>
+                <li>Computación</li>
+                <li>Didáctica</li>
+                <li>Ciencias</li>
+            </ul>
+        </section>
+
+        <section id="catalogo">
+            <h2>Catálogo de libros</h2>
+            <p>Total de libros registrados en esta página fija: <strong>4</strong>.</p>
+
+            <table border="1">
+                <caption>Libros disponibles en la biblioteca (datos escritos a mano)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Autor o autora</th>
+                        <th scope="col">Área</th>
+                        <th scope="col">Año</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>El diablo de los números</td>
+                        <td>Hans Magnus Enzensberger</td>
+                        <td>Matemática</td>
+                        <td>1997</td>
+                    </tr>
+                    <tr>
+                        <td>Aprende a pensar como un programador con Python</td>
+                        <td>Allen Downey</td>
+                        <td>Computación</td>
+                        <td>2015</td>
+                    </tr>
+                    <tr>
+                        <td>Didáctica de las matemáticas para maestros</td>
+                        <td>Juan D. Godino</td>
+                        <td>Didáctica</td>
+                        <td>2004</td>
+                    </tr>
+                    <tr>
+                        <td>Breve historia del tiempo</td>
+                        <td>Stephen Hawking</td>
+                        <td>Ciencias</td>
+                        <td>1988</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="registrar">
+            <h2>Registrar un libro nuevo (ejemplo visual)</h2>
+            <p>
+                En HTML podemos dibujar un formulario con campos y un botón, pero
+                <strong>no puede guardar datos por sí solo</strong> porque no existe
+                un servidor ni una base de datos detrás de esta página.
+            </p>
+
+            <form action="#" method="get">
+                <p>
+                    <label for="titulo">Título del libro:</label><br>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ej: Álgebra lineal aplicada">
+                </p>
+                <p>
+                    <label for="autor">Autor o autora:</label><br>
+                    <input type="text" id="autor" name="autor" placeholder="Ej: Gabriela Soto">
+                </p>
+                <p>
+                    <label for="area">Área temática:</label><br>
+                    <select id="area" name="area">
+                        <option value="MAT">Matemática</option>
+                        <option value="COM">Computación</option>
+                        <option value="DID">Didáctica</option>
+                        <option value="CIE">Ciencias</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="anio">Año de publicación:</label><br>
+                    <input type="number" id="anio" name="anio" value="2024">
+                </p>
+                <p>
+                    <button type="submit">Guardar libro (sin conexión a servidor)</button>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Diseño y Programación Web — Proyecto 01: Solo HTML (sin CSS ni JavaScript).</p>
+    </footer>
+</body>
+</html>
+\end{lstlisting}
+
+\subsection{Explicación detallada de las etiquetas más importantes}
+
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}Y@{}}\toprule
+\textbf{Etiqueta o atributo} & \textbf{¿Para qué sirve?}\\\midrule
+\texttt{<!doctype html>} & Indica al navegador que este documento usa el estándar moderno \textbf{HTML5}.\\
+\texttt{<html lang="es">} & Envuelve toda la página. \texttt{lang="es"} avisa que el idioma es español (clave para accesibilidad y lectores de pantalla).\\
+\texttt{<head> ... </head>} & Contiene metadatos que no se ven dentro de la página: codificación de tildes (\texttt{charset="utf-8"}), adaptación a pantallas (\texttt{viewport}) y el título de la pestaña (\texttt{<title>}).\\
+\texttt{<body> ... </body>} & Contiene todo el contenido visible en la ventana del navegador.\\
+\texttt{<header>}, \texttt{<nav>}, \texttt{<main>}, \texttt{<section>}, \texttt{<footer>} & \textbf{Etiquetas semánticas}: dividen la página en encabezado, barra de navegación, contenido principal, secciones temáticas y pie de página.\\
+\texttt{<h1>}, \texttt{<h2>}, \texttt{<p>} & Jerarquía de títulos (\texttt{h1} es el principal, \texttt{h2} los subtítulos de cada sección) y párrafos (\texttt{p}).\\
+\texttt{<a href="\#catalogo">} & Enlace interno. El símbolo \texttt{\#} salta directamente al elemento que tenga \texttt{id="catalogo"}.\\
+\texttt{<ul>} y \texttt{<li>} & Lista desordenada (\emph{unordered list}) y cada uno de sus elementos (\emph{list item}).\\
+\texttt{<table>}, \texttt{<caption>}, \texttt{<thead>}, \texttt{<tbody>}, \texttt{<tr>}, \texttt{<th>}, \texttt{<td>} & Estructura de una tabla accesible: título descriptivo (\texttt{caption}), fila de encabezados (\texttt{thead} + \texttt{th scope="col"}), cuerpo de datos (\texttt{tbody}), filas (\texttt{tr}) y celdas (\texttt{td}).\\
+\texttt{<form>}, \texttt{<label>}, \texttt{<input>}, \texttt{<select>}, \texttt{<button>} & Controles para capturar datos. El atributo \texttt{for="titulo"} del \texttt{<label>} se conecta con \texttt{id="titulo"} del \texttt{<input>} para mejorar la usabilidad; \texttt{name="titulo"} es el nombre con que el dato viajará al servidor.\\\bottomrule
+\end{tabularx}
+
+\begin{comprobacion}{Comprobación del Proyecto 01 (hazlo antes de pasar al 02)}
+\begin{enumerate}
+  \item Agrega una quinta fila \texttt{<tr>...</tr>} inventada dentro de \texttt{<tbody>}, guarda con \textbf{Ctrl + S} y recarga el navegador. ¿Cambió automáticamente el número \textbf{4} del resumen? \emph{No}, porque ese texto fue escrito a mano.
+  \item Haz clic en el enlace \textbf{Registrar libro} del menú superior y verifica que la pantalla salta a la sección \texttt{id="registrar"}.
+  \item Identifica los tres problemas de esta versión: (1) apariencia muy básica, (2) datos fijos escritos manualmente y (3) un formulario que no guarda nada.
+\end{enumerate}
+\end{comprobacion}
+
+% ======================== SECCIÓN 3 ========================
+\newpage
+\section{Proyecto 02: Mismo contenido, nueva presentación con CSS (\texttt{02\_html\_css})}
+
+\subsection{¿Qué cambió respecto al Proyecto 01?}
+\textbf{CSS} (\emph{Cascading Style Sheets}, u Hojas de Estilo en Cascada) controla la apariencia visual: colores, tipografía, alineación, tamaños, márgenes, bordes y estado al pasar el cursor.
+
+Si comparas \texttt{01\_solo\_html/index.html} con \texttt{02\_html\_css/index.html}, verás que la información de la biblioteca es \textbf{exactamente la misma}. Solo hicimos dos cambios en el HTML:
+\begin{enumerate}
+  \item En el \texttt{<head>} agregamos una línea que vincula el archivo externo \texttt{estilos.css}:
+\begin{lstlisting}[style=html,numbers=none]
+<link rel="stylesheet" href="estilos.css">
+\end{lstlisting}
+  \item A varias etiquetas les agregamos el atributo \texttt{class="..."} (por ejemplo \texttt{class="tarjeta"}, \texttt{class="insignia"}, \texttt{class="boton"}) para poder darles estilos específicos y reutilizables desde CSS.
+\end{enumerate}
+
+\begin{alerta}{¡No confundas \texttt{class} en HTML/CSS con \texttt{class} en Python!}
+En \textbf{Python (POO)}, \texttt{class Libro:} define un molde de objetos con atributos y métodos. En \textbf{HTML y CSS}, \texttt{class="tarjeta"} es simplemente una \textbf{etiqueta de agrupación visual}: sirve para decirle a CSS ``aplica este mismo diseño a todos los elementos que lleven el nombre \texttt{tarjeta}''. Un mismo nombre de clase CSS puede repetirse en tantos elementos HTML como quieras.
+\end{alerta}
+
+\textbf{Pasos para probarlo:}
+\begin{enumerate}
+  \item Abre \texttt{02\_html\_css\textbackslash index.html} con doble clic en tu navegador (deja abierta también la pestaña del Proyecto 01 para compararlas lado a lado).
+  \item Abre \texttt{02\_html\_css/estilos.css} en VS Code.
+  \item Pasa el cursor sobre los enlaces del encabezado o sobre el botón \textbf{Guardar libro} para notar el cambio de color (\texttt{:hover}).
+\end{enumerate}
+
+\subsection{Anatomía de una regla CSS y el modelo de caja}
+Toda regla CSS tiene tres partes: un \textbf{selector} (a qué elementos afecta), una o más \textbf{propiedades} (qué característica visual cambiamos) y sus \textbf{valores}:
+
+\begin{lstlisting}[style=css,numbers=none]
+.tarjeta {                    /* Selector de clase (lleva punto al inicio) */
+    background-color: #ffffff; /* Propiedad: valor; */
+    padding: 22px;             /* Espacio interior entre borde y contenido */
+    margin: 22px 0;            /* Espacio exterior arriba/abajo y lados */
+}
+\end{lstlisting}
+
+Para entender los espaciados en CSS, recuerda que el navegador dibuja cada elemento HTML como una \textbf{caja rectangular} con cuatro capas:
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[dashed,draw=gris,fill=alertaFondo] (0,0) rectangle (11.2,3.8);
+  \node[anchor=north west,font=\footnotesize\bfseries,color=alertaBorde] at (0.15,3.7) {margin (margen exterior: separa esta caja de otras)};
+  \draw[very thick,draw=azul,fill=suave] (0.8,0.45) rectangle (10.4,3.15);
+  \node[anchor=north west,font=\footnotesize\bfseries,color=azul] at (0.95,3.05) {border (borde visible) + padding (relleno interior)};
+  \draw[draw=acento,fill=white] (1.7,0.95) rectangle (9.5,2.45);
+  \node[align=center] at (5.6,1.7) {\textbf{Contenido}\\(texto, tabla, imagen o formulario)};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Código completo de \texttt{02\_html\_css/estilos.css}}
+\begin{lstlisting}[style=css,title={02\_html\_css/estilos.css}]
+/* 1. Regla global para que el ancho incluya relleno (padding) y borde. */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. Estilos generales del cuerpo del documento. */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2d36;
+    background-color: #f0f6f8;
+    line-height: 1.6;
+}
+
+/* 3. Contenedor centrado con ancho máximo para facilitar la lectura. */
+.contenedor {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 4. Encabezado principal. */
+.encabezado {
+    background-color: #174b68;
+    color: #ffffff;
+    padding: 28px 0 22px 0;
+    border-bottom: 4px solid #087f8c;
+}
+
+.etiqueta-curso {
+    margin: 0 0 6px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #cde7ec;
+}
+
+.encabezado h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+}
+
+.subtitulo {
+    margin: 0 0 18px 0;
+    color: #e6f2f5;
+}
+
+/* 5. Barra de navegación dentro del encabezado. */
+.navegacion a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #087f8c;
+    padding: 7px 14px;
+    margin: 0 8px 8px 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.navegacion a:hover,
+.navegacion a:focus-visible {
+    background-color: #065f69;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* 6. Tarjetas blancas para separar visualmente cada sección. */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #cfdce0;
+    border-radius: 8px;
+    padding: 22px;
+    margin: 22px 0;
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+    color: #174b68;
+    border-bottom: 2px solid #e1eef1;
+    padding-bottom: 8px;
+}
+
+/* 7. Lista horizontal de áreas e insignias (etiquetas visuales). */
+.lista-areas {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.insignia {
+    display: inline-block;
+    background-color: #e1eef1;
+    color: #174b68;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.resumen {
+    background-color: #f4f9fa;
+    border-left: 4px solid #087f8c;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+/* 8. Tabla adaptable y legible. */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    text-align: left;
+    font-weight: 600;
+    color: #4b5860;
+    margin-bottom: 8px;
+}
+
+th,
+td {
+    border: 1px solid #cfdce0;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #e1eef1;
+    color: #174b68;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9fbfc;
+}
+
+/* 9. Formulario y nota aclaratoria. */
+.nota-estatica {
+    background-color: #fff8e6;
+    border-left: 4px solid #d4940a;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+}
+
+.formulario {
+    max-width: 520px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #174b68;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #9db2ba;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid #087f8c;
+    border-color: #087f8c;
+}
+
+.boton {
+    background-color: #174b68;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton:hover,
+.boton:focus-visible {
+    background-color: #087f8c;
+    outline: 2px solid #174b68;
+    outline-offset: 2px;
+}
+
+/* 10. Pie de página. */
+.pie {
+    color: #4b5860;
+    font-size: 0.9rem;
+    padding: 10px 0 28px 0;
+}
+\end{lstlisting}
+
+\subsection{Explicación de los selectores y propiedades clave de CSS}
+
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}Y@{}}\toprule
+\textbf{Selector o propiedad} & \textbf{Qué significa en palabras sencillas}\\\midrule
+\texttt{* \{ box-sizing: border-box; \}} & El asterisco selecciona \emph{todos} los elementos. \texttt{border-box} hace que un campo con \texttt{width: 100\%} no se salga de su caja al agregarle \texttt{padding} y borde.\\
+\texttt{body}, \texttt{table}, \texttt{th, td} & \textbf{Selectores de etiqueta}: afectan a todas las etiquetas de ese tipo. La coma en \texttt{th, td} aplica la misma regla a ambos.\\
+\texttt{.contenedor}, \texttt{.tarjeta}, \texttt{.boton} & \textbf{Selectores de clase}: el punto inicial busca elementos HTML con \texttt{class="contenedor"}, \texttt{class="tarjeta"}, etc.\\
+\texttt{.navegacion a} & \textbf{Selector descendiente}: selecciona solo los enlaces (\texttt{a}) que están \emph{dentro} de un elemento con clase \texttt{navegacion}.\\
+\texttt{:hover}, \texttt{:focus-visible} & \textbf{Pseudo-clases de estado}: activan un estilo cuando el usuario pasa el ratón (\texttt{hover}) o navega con la tecla \texttt{Tab} (\texttt{focus-visible}, esencial para accesibilidad).\\
+\texttt{tbody tr:nth-child(even)} & Colorea suavemente las filas pares de la tabla (efecto cebra) para facilitar la lectura horizontal.\\
+\texttt{max-width: 880px; margin: 0 auto;} & Limita el ancho máximo a 880 píxeles y reparte el espacio sobrante por igual a izquierda y derecha (\texttt{auto}), centrando la página.\\
+\texttt{display: flex; flex-wrap: wrap;} & Coloca las áreas en una fila horizontal y permite que bajen a una segunda línea si la pantalla es angosta (diseño adaptable).\\
+\texttt{border-collapse: collapse;} & Une los bordes de celdas vecinas en una sola línea fina en lugar de bordes dobles.\\
+\texttt{overflow-x: auto;} & Permite deslizar la tabla hacia los lados en celulares sin romper el ancho de la página.\\\bottomrule
+\end{tabularx}
+
+\begin{comprobacion}{Comprobación del Proyecto 02 (experimenta con CSS)}
+\begin{enumerate}
+  \item En \texttt{02\_html\_css/estilos.css}, cambia el color de \texttt{.encabezado} de \texttt{\#174b68} a \texttt{\#1e6b34} (verde oscuro). Guarda (\textbf{Ctrl + S}) y recarga (\textbf{F5}). ¿Cambió alguna letra del archivo \texttt{index.html}? \emph{No.}
+  \item Vuelve al color original \texttt{\#174b68}.
+  \item Observa qué sigue sin resolverse: aunque la página ahora luce clara y ordenada, \textbf{sigue siendo estática}. Si intentas agregar un libro, no se guarda en ninguna base de datos. Para eso necesitamos \textbf{Django}.
+\end{enumerate}
+\end{comprobacion}
+
+% ======================== SECCIÓN 4 ========================
+\newpage
+\section{Proyecto 03: Aplicación web dinámica con Django y SQLite (\texttt{03\_app\_django})}
+
+\subsection{¿Qué es Django y cómo funciona su arquitectura (MVT)?}
+Hasta aquí el navegador abría archivos fijos directamente desde tu disco. Ahora incorporaremos un \textbf{servidor web en Python} usando el framework \textbf{Django}.
+
+Un \textbf{framework} entrega herramientas listas y una forma ordenada de separar responsabilidades. Django sigue el patrón \textbf{MVT} (\textbf{M}odelo -- \textbf{V}ista -- \textbf{T}emplate/Plantilla):
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,
+  box/.style={draw=azul,fill=suave,rounded corners=2pt,text width=2.9cm,minimum height=1.45cm,align=center,inner sep=5pt}]
+  \node[box] (nav) at (-6.0,0) {\textbf{1. Navegador}\\Envía petición GET o POST (\texttt{/}).};
+  \node[box] (url) at (-2.2,0) {\textbf{2. Rutas (\texttt{urls.py})}\\Busca qué función atiende esa URL.};
+  \node[box] (vie) at (1.7,0) {\textbf{3. Vista (\texttt{views.py})}\\Lógica Python: valida, filtra o guarda.};
+  \node[box] (mod) at (5.6,1.25) {\textbf{4a. Modelo (\texttt{models.py})}\\ORM $\leftrightarrow$ \texttt{db.sqlite3}.};
+  \node[box] (tpl) at (5.6,-1.25) {\textbf{4b. Plantilla (\texttt{inicio.html})}\\Mezcla datos + HTML + CSS.};
+  \draw[->,thick,acento] (nav.east) -- (url.west);
+  \draw[->,thick,acento] (url.east) -- (vie.west);
+  \draw[<->,thick,azul] (vie.east) -- (mod.west);
+  \draw[->,thick,azul] (vie.east) -- (tpl.west);
+  \draw[->,thick,verdeBorde] (tpl.south) -- ++(0,-0.45) -| node[pos=0.25,below,font=\footnotesize\bfseries,color=verdeBorde] {5. Respuesta HTML final enviada al navegador (con \texttt{estilos.css})} (nav.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{nota}{Conexión con lo que ya sabes de Python y SQLite}
+\begin{itemize}
+  \item Antes escribías consultas SQL a mano con el módulo \texttt{sqlite3}. En Django, defines una \textbf{clase Python} (\texttt{class Libro}) y el \textbf{ORM} (\emph{Object-Relational Mapper}) traduce automáticamente tus instrucciones de Python a consultas SQL sobre \texttt{db.sqlite3}.
+  \item Antes creabas ventanas de escritorio con \textbf{Tkinter} que solo funcionaban en tu computador. Ahora la interfaz se dibuja en un navegador con \textbf{HTML + CSS} (exactamente el mismo diseño del Proyecto 02) y el servidor Python responde a las peticiones.
+\end{itemize}
+\end{nota}
+
+\subsection{Mapa completo de archivos de \texttt{03\_app\_django}}
+No hay ningún archivo misterioso en este proyecto. Esta es su estructura completa y la misión de cada archivo:
+
+\begin{lstlisting}[style=terminal]
+03_app_django/
+    manage.py                          <- Herramienta para ejecutar comandos de Django
+    requirements.txt                   <- Lista de librerías necesarias (solo Django)
+    db.sqlite3                         <- Se crea automáticamente al ejecutar migrate
+    biblioteca_config/                 <- Configuración global del proyecto
+        settings.py                    <- Ajustes: apps, SQLite, idioma, plantillas, CSS
+        urls.py                        <- Rutas raíz del sitio (/admin/ y catálogo)
+        wsgi.py                        <- Punto de entrada para servidores web
+    catalogo/                          <- Nuestra aplicación "Biblioteca de Aula"
+        models.py                      <- Clase Libro (estructura de la tabla SQLite)
+        forms.py                       <- Clase LibroForm (formulario y validación)
+        views.py                       <- Funciones inicio() y eliminar_libro()
+        urls.py                        <- Rutas propias del catálogo
+        admin.py                       <- Clase LibroAdmin (panel administrativo)
+        apps.py                        <- Nombre y configuración de la app
+        tests.py                       <- Pruebas automáticas de verificación
+        migrations/0001_initial.py     <- Instrucciones para crear la tabla Libro
+        static/catalogo/estilos.css    <- Misma hoja CSS del Proyecto 02 (evolucionada)
+        templates/catalogo/inicio.html <- Misma página HTML convertida en plantilla Django
+\end{lstlisting}
+
+\subsection{Puesta en marcha paso a paso en Windows (VS Code + PowerShell)}
+Sigue \textbf{exactamente} estos pasos en orden. No te saltes ninguno:
+
+\begin{enumerate}
+  \item En VS Code, abre la carpeta \textbf{\texttt{03\_app\_django}} (\textbf{Archivo > Abrir carpeta}). Verifica en el panel izquierdo que el archivo \texttt{manage.py} esté directamente visible en la raíz.
+  \item Abre una terminal en VS Code: menú \textbf{Terminal > Nueva terminal}.
+  \item Ejecuta estos comandos \textbf{uno por uno} (presiona Enter después de cada línea y espera a que termine sin errores):
+\begin{lstlisting}[style=terminal]
+py --version
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver
+\end{lstlisting}
+  \item Cuando la terminal muestre \texttt{Starting development server at http://127.0.0.1:8000/}, abre tu navegador y escribe en la barra de direcciones: \textbf{\texttt{http://127.0.0.1:8000/}}.
+  \item Para \textbf{detener el servidor}, haz clic dentro de la terminal de VS Code y presiona \textbf{Ctrl + C}.
+\end{enumerate}
+
+\begin{tabularx}{\linewidth}{@{}p{5.5cm}Y@{}}\toprule
+\textbf{Comando} & \textbf{¿Qué hace exactamente?}\\\midrule
+\texttt{py -m venv .venv} & Crea un \textbf{entorno virtual} aislado en la carpeta \texttt{.venv} para instalar librerías solo para este proyecto.\\
+\texttt{.\textbackslash .venv\textbackslash Scripts\textbackslash python.exe -m pip install -r requirements.txt} & Instala Django dentro de \texttt{.venv} sin necesidad de activar scripts de PowerShell (evita bloqueos de permisos en Windows).\\
+\texttt{... manage.py migrate} & Lee los archivos de \texttt{migrations/} y crea físicamente el archivo \texttt{db.sqlite3} con todas las tablas necesarias (incluyendo \texttt{catalogo\_libro}).\\
+\texttt{... manage.py runserver} & Enciende un servidor web de prueba en tu propio computador (\texttt{127.0.0.1} significa ``este mismo computador'', puerto \texttt{8000}).\\
+\texttt{... manage.py createsuperuser} & \emph{(Opcional)} Crea un usuario administrador para entrar a \texttt{http://127.0.0.1:8000/admin/}.\\\bottomrule
+\end{tabularx}
+
+\newpage
+\subsection{Explicación detallada y sencilla de cada archivo, clase y librería de Django}
+
+A continuación revisaremos cada archivo importante del Proyecto 03 explicando \textbf{cada importación, clase, método, decorador y concepto nuevo} sin asumir que ya los conoces.
+
+% ---- A. settings.py ----
+\subsubsection*{A. \texttt{biblioteca\_config/settings.py}: el tablero de control}
+Este archivo configura todo el proyecto. Sus piezas más importantes son:
+\begin{itemize}
+  \item \texttt{from pathlib import Path}: librería estándar de Python para manejar rutas de carpetas sin importar si usas Windows (\texttt{\textbackslash}) o Linux (\texttt{/}). Con \texttt{BASE\_DIR} calculado desde \texttt{Path(\_\_file\_\_).\allowbreak resolve().\allowbreak parent.parent} obtenemos automáticamente la carpeta donde está \texttt{manage.py}.
+  \item \texttt{DEBUG = True}: muestra páginas de error detalladas mientras programamos (en un sitio publicado en Internet debe ir en \texttt{False}).
+  \item \texttt{INSTALLED\_APPS}: lista de módulos activos. Incluye aplicaciones integradas de Django (\texttt{admin}, \texttt{auth}, \texttt{sessions}, \texttt{messages}, \texttt{staticfiles}) y al final nuestra propia app \texttt{"catalogo"}. \textbf{Si olvidas registrar tu app aquí, Django no encontrará sus modelos ni sus plantillas.}
+  \item \texttt{MIDDLEWARE}: capas de seguridad y servicio que se ejecutan en cada petición (por ejemplo, \texttt{CsrfViewMiddleware} protege los formularios contra envíos falsificados).
+  \item \texttt{TEMPLATES} con \texttt{"APP\_DIRS": True}: indica a Django que busque plantillas HTML dentro de la carpeta \texttt{templates/} de cada aplicación instalada.
+  \item \texttt{DATABASES}: usa el motor \texttt{django.db.backends.sqlite3} y guarda el archivo en \texttt{BASE\_DIR / "db.sqlite3"}.
+  \item \texttt{LANGUAGE\_CODE = "es-cl"} y \texttt{TIME\_ZONE = "America/Santiago"}: configura mensajes de validación y fechas en español de Chile.
+  \item \texttt{STATIC\_URL = "static/"}: ruta base para servir archivos estáticos como \texttt{estilos.css}.
+\end{itemize}
+
+% ---- B. models.py ----
+\subsubsection*{B. \texttt{catalogo/models.py}: la clase \texttt{Libro} y la base de datos}
+\begin{lstlisting}[style=python,title={03\_app\_django/catalogo/models.py}]
+from django.db import models
+
+
+class Libro(models.Model):
+    """Representa un libro guardado como fila en la tabla catalogo_libro de SQLite."""
+
+    # Opciones permitidas para el campo 'area': (valor_en_base_de_datos, texto_visible)
+    AREAS = [
+        ("MAT", "Matemática"),
+        ("COM", "Computación"),
+        ("DID", "Didáctica"),
+        ("CIE", "Ciencias"),
+    ]
+
+    titulo = models.CharField("Título del libro", max_length=120)
+    autor = models.CharField("Autor o autora", max_length=100)
+    area = models.CharField("Área temática", max_length=3, choices=AREAS, default="MAT")
+    anio = models.IntegerField("Año de publicación", default=2024)
+    creado_en = models.DateTimeField("Fecha de registro", auto_now_add=True)
+
+    class Meta:
+        ordering = ["titulo"]
+        verbose_name = "Libro"
+        verbose_name_plural = "Libros"
+
+    def __str__(self):
+        return f"{self.titulo} ({self.anio})"
+\end{lstlisting}
+
+\textbf{¿Qué significa cada línea nueva?}
+\begin{enumerate}
+  \item \texttt{from django.db import models}: importa el módulo \texttt{models} de Django, que contiene la clase base \texttt{Model} y los tipos de columnas (\texttt{CharField}, \texttt{IntegerField}, etc.).
+  \item \texttt{class Libro(models.Model):}: aplica \textbf{herencia} de POO. Al escribir \texttt{(models.Model)} entre paréntesis, nuestra clase \texttt{Libro} hereda superpoderes de Django: sabe guardarse en SQLite (\texttt{.save()}), borrarse (\texttt{.delete()}) y consultarse (\texttt{Libro.objects.all()}), y Django le crea automáticamente una columna \texttt{id} autoincremental.
+  \item \texttt{AREAS = [("MAT", "Matemática"), ...]}: es una lista de tuplas. El primer elemento (\texttt{"MAT"}) es el código corto que se guarda en SQLite; el segundo (\texttt{"Matemática"}) es el texto amigable que ve la persona usuaria.
+  \item \texttt{models.CharField(..., max\_length=120)}: columna de texto con largo máximo obligatorio. El primer texto entre comillas (\texttt{"Título del libro"}) es el nombre legible (\texttt{verbose\_name}) que aparecerá en formularios y en el panel admin.
+  \item \texttt{choices=AREAS, default="MAT"}: restringe el campo a las 4 áreas válidas (en HTML Django lo dibuja automáticamente como una lista desplegable \texttt{<select>}) y fija un valor inicial.
+  \item \texttt{models.IntegerField(...)}: columna para números enteros (como el año \texttt{2024}).
+  \item \texttt{models.DateTimeField(..., auto\_now\_add=True)}: columna de fecha y hora que Django completa automáticamente en el instante en que se crea el registro.
+  \item \texttt{class Meta:}: subclase interna de configuración para el modelo. \texttt{ordering = ["titulo"]} hace que toda consulta devuelva los libros ordenados alfabéticamente por título.
+  \item \texttt{def \_\_str\_\_(self):}: método especial de Python que define cómo se muestra un objeto \texttt{Libro} como texto (por ejemplo, en el panel \texttt{/admin/} o en la consola).
+\end{enumerate}
+
+\begin{nota}{¿Por qué existe \texttt{catalogo/migrations/0001\_initial.py}?}
+Escribir \texttt{class Libro} en Python todavía \textbf{no} crea la tabla en SQLite. Para eso existen dos pasos:
+\begin{enumerate}
+  \item \texttt{manage.py makemigrations}: inspecciona tus modelos y genera un archivo Python de instrucciones (\texttt{0001\_initial.py}) que describe qué tabla y columnas crear. (En este proyecto ya viene creado para ti).
+  \item \texttt{manage.py migrate}: ejecuta esas instrucciones sobre \texttt{db.sqlite3} creando la tabla \texttt{catalogo\_libro}.
+\end{enumerate}
+Si más adelante agregas un campo nuevo a \texttt{Libro} (por ejemplo, \texttt{editorial}), deberás ejecutar ambos comandos otra vez.
+\end{nota}
+
+% ---- C. forms.py ----
+\subsubsection*{C. \texttt{catalogo/forms.py}: la clase \texttt{LibroForm} y la validación en el servidor}
+\begin{lstlisting}[style=python,title={03\_app\_django/catalogo/forms.py}]
+from django import forms
+from .models import Libro
+
+
+class LibroForm(forms.ModelForm):
+    """Construye y valida el formulario de registro a partir de la clase Libro."""
+
+    class Meta:
+        model = Libro
+        fields = ["titulo", "autor", "area", "anio"]
+        labels = {
+            "titulo": "Título del libro",
+            "autor": "Autor o autora",
+            "area": "Área temática",
+            "anio": "Año de publicación",
+        }
+        widgets = {
+            "titulo": forms.TextInput(attrs={"placeholder": "Ej: Álgebra lineal aplicada"}),
+            "autor": forms.TextInput(attrs={"placeholder": "Ej: Gabriela Soto"}),
+            "area": forms.Select(),
+            "anio": forms.NumberInput(attrs={"min": 1900, "max": 2030}),
+        }
+
+    def clean_anio(self):
+        """Validación en el servidor: comprueba que el año esté en un rango razonable."""
+        anio = self.cleaned_data["anio"]
+        if anio < 1900 or anio > 2030:
+            raise forms.ValidationError(
+                "Ingresa un año de publicación entre 1900 y 2030."
+            )
+        return anio
+\end{lstlisting}
+
+\textbf{¿Qué significa cada pieza nueva?}
+\begin{itemize}
+  \item \texttt{from django import forms}: importa el sistema de formularios de Django.
+  \item \texttt{from .models import Libro}: el punto delante de \texttt{models} es una \textbf{importación relativa}: significa ``busca \texttt{models.py} dentro de esta misma carpeta \texttt{catalogo}''.
+  \item \texttt{class LibroForm(forms.ModelForm):}: hereda de \texttt{ModelForm}, una clase de Django que genera automáticamente los campos HTML y las validaciones básicas (campos obligatorios, largo máximo, tipo número) leyendo directamente el modelo \texttt{Libro}.
+  \item \texttt{fields = ["titulo", "autor", "area", "anio"]}: define exactamente qué columnas puede llenar el usuario (dejamos fuera \texttt{creado\_en}, porque ese dato lo asigna el servidor automáticamente).
+  \item \texttt{widgets}: permite elegir el control HTML de cada campo (\texttt{TextInput}, \texttt{Select}, \texttt{NumberInput}) y pasar atributos HTML mediante el diccionario \texttt{attrs} (por ejemplo \texttt{placeholder}).
+  \item \texttt{def clean\_anio(self):}: en Django, cualquier método llamado \texttt{clean\_<nombre\_del\_campo>} se ejecuta automáticamente durante \texttt{formulario.is\_valid()}. Lee el valor ya convertido a entero desde \texttt{self.cleaned\_data["anio"]} y, si está fuera del rango 1900--2030, lanza \texttt{forms.ValidationError(...)}. Así garantizamos que \textbf{el servidor siempre valida los datos}, sin depender de JavaScript.
+\end{itemize}
+
+% ---- D. views.py ----
+\subsubsection*{D. \texttt{catalogo/views.py}: las vistas \texttt{inicio} y \texttt{eliminar\_libro}}
+En Django, una \textbf{vista} es una función de Python que recibe una petición web (\texttt{request}) y devuelve una respuesta (\texttt{HttpResponse}, normalmente una página HTML o una redirección).
+
+\begin{lstlisting}[style=python,title={03\_app\_django/catalogo/views.py}]
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from .forms import LibroForm
+from .models import Libro
+
+
+def inicio(request):
+    """Muestra el catálogo, filtra por área (GET) y registra libros nuevos (POST)."""
+    # 1. Si llega un envío de formulario (método POST), validamos y guardamos.
+    if request.method == "POST":
+        formulario = LibroForm(request.POST)
+        if formulario.is_valid():
+            libro_nuevo = formulario.save()
+            messages.success(
+                request,
+                f"Libro «{libro_nuevo.titulo}» guardado correctamente en SQLite.",
+            )
+            return redirect("inicio")
+    else:
+        formulario = LibroForm()
+
+    # 2. Revisamos si el usuario hizo clic en algún filtro de área (?area=MAT).
+    area_seleccionada = request.GET.get("area", "").strip()
+    codigos_validos = [codigo for codigo, _ in Libro.AREAS]
+
+    if area_seleccionada in codigos_validos:
+        libros = Libro.objects.filter(area=area_seleccionada)
+    else:
+        area_seleccionada = ""
+        libros = Libro.objects.all()
+
+    # 3. Calculamos un resumen dinámico con Python (sin datos escritos a mano).
+    total_general = Libro.objects.count()
+    resumen_areas = []
+    for codigo, nombre in Libro.AREAS:
+        cantidad = Libro.objects.filter(area=codigo).count()
+        resumen_areas.append(
+            {"codigo": codigo, "nombre": nombre, "cantidad": cantidad}
+        )
+
+    # 4. Enviamos los datos a la plantilla HTML en un diccionario llamado 'contexto'.
+    contexto = {
+        "formulario": formulario,
+        "libros": libros,
+        "total_general": total_general,
+        "resumen_areas": resumen_areas,
+        "area_seleccionada": area_seleccionada,
+    }
+    return render(request, "catalogo/inicio.html", contexto)
+
+
+@require_POST
+def eliminar_libro(request, libro_id):
+    """Elimina un libro existente mediante una petición POST segura."""
+    libro = get_object_or_404(Libro, id=libro_id)
+    titulo = libro.titulo
+    libro.delete()
+    messages.info(request, f"Libro «{titulo}» eliminado del catálogo.")
+    return redirect("inicio")
+\end{lstlisting}
+
+\textbf{Desglose paso a paso de lo nuevo en \texttt{views.py}:}
+\begin{enumerate}
+  \item \textbf{Librerías importadas:}
+  \begin{itemize}
+    \item \texttt{messages} (\texttt{django.contrib.messages}): permite enviar avisos de una sola vez al navegador (\texttt{messages.success}, \texttt{messages.info}) que desaparecen al recargar la página.
+    \item \texttt{render}: toma una plantilla HTML y un diccionario de datos (\texttt{contexto}), los combina y devuelve el HTML listo para el navegador.
+    \item \texttt{redirect}: indica al navegador que abra otra dirección (por ejemplo, volver a la ruta con nombre \texttt{"inicio"}).
+    \item \texttt{get\_object\_or\_404}: busca un registro en SQLite; si ese \texttt{id} no existe, responde limpiamente con un error HTTP \textbf{404 (No encontrado)} en lugar de romper el servidor.
+    \item \texttt{@require\_POST}: es un \textbf{decorador} de Python. Puesto encima de \texttt{def eliminar\_libro}, exige que solo se pueda eliminar un libro mediante una petición \texttt{POST} (desde un formulario protegido), bloqueando intentos por enlace simple \texttt{GET}.
+  \end{itemize}
+  \item \textbf{¿Qué es \texttt{request}?} Es un objeto de tipo \texttt{HttpRequest} que Django crea automáticamente para cada visita. Contiene, entre otras cosas:
+  \begin{itemize}
+    \item \texttt{request.method}: vale \texttt{"GET"} cuando el usuario abre o filtra la página, y \texttt{"POST"} cuando presiona el botón de enviar un formulario.
+    \item \texttt{request.POST}: diccionario con los campos que escribió la persona en el formulario.
+    \item \texttt{request.GET}: diccionario con los parámetros escritos en la URL después del signo \texttt{?}, por ejemplo \texttt{/?area=MAT}. Usamos \texttt{.get("area", "")} para obtener cadena vacía si no hay filtro.
+  \end{itemize}
+  \item \textbf{¿Por qué hacemos \texttt{return redirect("inicio")} después de \texttt{formulario.save()}?}
+  Este patrón se llama \textbf{Post/Redirect/Get (PRG)}. Evita que, si el usuario presiona F5 justo después de guardar, el navegador vuelva a enviar el formulario y duplique el libro. Si el formulario \emph{tiene errores}, NO redirigimos: continuamos al \texttt{render(...)} para mostrar la página con los errores escritos bajo cada campo y sin borrar lo que el usuario ya tipeó.
+  \item \textbf{Consultas al ORM comparadas con el SQL que ya conoces:}
+\end{enumerate}
+
+\begin{tabularx}{\linewidth}{@{}p{6.6cm}Y@{}}\toprule
+\textbf{Instrucción ORM de Django (Python)} & \textbf{Equivalente aproximado en SQL (SQLite)}\\\midrule
+\texttt{Libro.objects.all()} & \texttt{SELECT * FROM catalogo\_libro ORDER BY titulo;}\\
+\texttt{Libro.objects.filter(area="MAT")} & \texttt{SELECT * FROM catalogo\_libro WHERE area = 'MAT' ORDER BY titulo;}\\
+\texttt{Libro.objects.count()} & \texttt{SELECT COUNT(*) FROM catalogo\_libro;}\\
+\texttt{formulario.save()} & \texttt{INSERT INTO catalogo\_libro (...) VALUES (...);}\\
+\texttt{libro.delete()} & \texttt{DELETE FROM catalogo\_libro WHERE id = ...;}\\\bottomrule
+\end{tabularx}
+
+% ---- E. urls.py ----
+\subsubsection*{E. \texttt{biblioteca\_config/urls.py} y \texttt{catalogo/urls.py}: conectar direcciones con vistas}
+\begin{lstlisting}[style=python,title={03\_app\_django/biblioteca\_config/urls.py}]
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", include("catalogo.urls")),
+]
+\end{lstlisting}
+
+\begin{lstlisting}[style=python,title={03\_app\_django/catalogo/urls.py}]
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.inicio, name="inicio"),
+    path("eliminar/<int:libro_id>/", views.eliminar_libro, name="eliminar_libro"),
+]
+\end{lstlisting}
+
+\begin{itemize}
+  \item \texttt{urlpatterns}: lista obligatoria donde Django busca qué dirección corresponde a qué vista.
+  \item \texttt{path(ruta, vista, name=...)}: asocia un texto de dirección con una función de \texttt{views.py}. Darle un \texttt{name} (como \texttt{"inicio"}) permite referirse a la ruta por su nombre desde Python (\texttt{redirect("inicio")}) y desde HTML (\texttt{\{\% url 'inicio' \%\}}) sin repetir direcciones a mano.
+  \item \texttt{include("catalogo.urls")}: delega las rutas a nuestra aplicación \texttt{catalogo} para mantener el proyecto ordenado.
+  \item \texttt{<int:libro\_id>}: \textbf{parámetro dinámico en la URL}. Si alguien envía un formulario a \texttt{/eliminar/3/}, Django extrae el número entero \texttt{3} y lo entrega automáticamente como argumento \texttt{libro\_id=3} a la función \texttt{eliminar\_libro(request, libro\_id)}.
+\end{itemize}
+
+% ---- F. inicio.html ----
+\newpage
+\subsubsection*{F. \texttt{catalogo/templates/catalogo/inicio.html}: la plantilla Django (DTL)}
+Observa cómo esta plantilla parte del \textbf{mismo HTML del Proyecto 02}, pero reemplaza las filas escritas a mano por \textbf{etiquetas del Lenguaje de Plantillas de Django (DTL)}. Todo se procesa en Python dentro del servidor: el navegador recibe HTML normal y corriente.
+
+\begin{lstlisting}[style=html,title={03\_app\_django/catalogo/templates/catalogo/inicio.html}]
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca de Aula — Aplicación Django</title>
+    <!-- Django resuelve la ruta al archivo CSS dentro de static/catalogo/ -->
+    <link rel="stylesheet" href="{% static 'catalogo/estilos.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="etiqueta-curso">Universidad de Los Lagos — Ejemplo 03 (Django + SQLite)</p>
+            <h1>Biblioteca de Aula</h1>
+            <p class="subtitulo">
+                Catálogo dinámico conectado a una base de datos SQLite en Python (sin JavaScript).
+            </p>
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="#acerca">Acerca de</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#registrar">Registrar libro</a>
+                <a href="/admin/">Panel Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Mensajes temporales que envía la vista tras guardar o eliminar -->
+        {% if messages %}
+            {% for mensaje in messages %}
+                <div class="mensaje {{ mensaje.tags }}" role="status">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <section id="acerca" class="tarjeta">
+            <h2>¿Qué cambió en este proyecto?</h2>
+            <p>
+                Conservamos la estructura HTML del Proyecto 01 y los estilos CSS del Proyecto 02,
+                pero ahora <strong>Django</strong> genera las filas de la tabla leyendo la base de
+                datos <code>db.sqlite3</code> y guarda los libros que envíes desde el formulario.
+            </p>
+            <p>Distribución actual del catálogo (calculada en Python):</p>
+            <ul class="lista-areas">
+                {% for item in resumen_areas %}
+                    <li>
+                        <span class="insignia">{{ item.nombre }}: {{ item.cantidad }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section id="catalogo" class="tarjeta">
+            <h2>Catálogo de libros</h2>
+            <p class="resumen">
+                Total de libros guardados en SQLite: <strong>{{ total_general }}</strong>
+                {% if area_seleccionada %}
+                    (mostrando filtro activo: <strong>{{ libros|length }}</strong>).
+                {% endif %}
+            </p>
+
+            <!-- Filtros usando enlaces HTTP GET simples (cero JavaScript) -->
+            <div class="filtros" aria-label="Filtrar libros por área">
+                <a href="{% url 'inicio' %}#catalogo"
+                   class="filtro-enlace {% if not area_seleccionada %}filtro-activo{% endif %}">
+                    Todas ({{ total_general }})
+                </a>
+                {% for item in resumen_areas %}
+                    <a href="{% url 'inicio' %}?area={{ item.codigo }}#catalogo"
+                       class="filtro-enlace {% if area_seleccionada == item.codigo %}filtro-activo{% endif %}">
+                        {{ item.nombre }} ({{ item.cantidad }})
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <caption>Libros consultados en tiempo real desde la base de datos</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Autor o autora</th>
+                            <th scope="col">Área</th>
+                            <th scope="col">Año</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for libro in libros %}
+                            <tr>
+                                <td>{{ libro.titulo }}</td>
+                                <td>{{ libro.autor }}</td>
+                                <td><span class="insignia">{{ libro.get_area_display }}</span></td>
+                                <td>{{ libro.anio }}</td>
+                                <td>
+                                    <form action="{% url 'eliminar_libro' libro.id %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="boton-eliminar">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="estado-vacio">
+                                    Todavía no hay libros para mostrar en esta vista.
+                                    Agrega el primero en el formulario de abajo.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="registrar" class="tarjeta">
+            <h2>Registrar un libro nuevo</h2>
+            <p>
+                Completa los campos y presiona <strong>Guardar libro</strong>. Django validará
+                los datos en el servidor y los guardará en <code>db.sqlite3</code>.
+            </p>
+
+            <form action="{% url 'inicio' %}#registrar" method="post" class="formulario" novalidate>
+                {% csrf_token %}
+                {{ formulario.non_field_errors }}
+
+                {% for campo in formulario %}
+                    <div class="campo">
+                        {{ campo.label_tag }}
+                        {{ campo }}
+                        {{ campo.errors }}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="boton">Guardar libro</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>Diseño y Programación Web — Proyecto 03: Django + SQLite + HTML + CSS (sin JavaScript).</p>
+        </div>
+    </footer>
+</body>
+</html>
+\end{lstlisting}
+
+\textbf{Las dos sintaxis nuevas de Django dentro de HTML:}
+\begin{itemize}
+  \item \textbf{Doble llave \texttt{\{\{ ... \}\}}}: imprime el valor de una variable enviada en el diccionario \texttt{contexto} (por ejemplo \texttt{\{\{ total\_general \}\}} o \texttt{\{\{ libro.titulo \}\}}). También admite filtros sencillos como \texttt{\{\{ libros|length \}\}} para contar cuántos libros se muestran.
+  \item \textbf{Llave con porcentaje \texttt{\{\% ... \%\}}}: ejecuta una instrucción de control o herramienta de plantilla:
+  \begin{itemize}
+    \item \texttt{\{\% load static \%\}} y \texttt{\{\% static 'catalogo/estilos.css' \%\}}: carga la hoja de estilos desde \texttt{catalogo/static/catalogo/estilos.css}. Es la misma hoja del Proyecto 02 más 5 clases pequeñas al final para mensajes, filtros, botón eliminar y errores.
+    \item \texttt{\{\% csrf\_token \%\}}: inserta un campo oculto con un código único de seguridad (\emph{Cross-Site Request Forgery}). \textbf{Todo \texttt{<form method="post">} en Django debe llevarlo}; si falta, Django rechaza el envío con error 403.
+    \item \texttt{\{\% for libro in libros \%\} ... \{\% empty \%\} ... \{\% endfor \%\}}: recorre los libros devueltos por SQLite y crea una fila \texttt{<tr>} por cada uno. Si la consulta está vacía, muestra automáticamente el bloque \texttt{\{\% empty \%\}} en vez de dejar una tabla en blanco.
+    \item \texttt{\{\{ libro.get\_area\_display \}\}}: método que Django crea automáticamente para cualquier campo con \texttt{choices}. Convierte el código guardado \texttt{"MAT"} en el texto legible \texttt{"Matemática"}.
+    \item \texttt{\{\% url 'eliminar\_libro' libro.id \%\}}: genera automáticamente la dirección correcta (\texttt{/eliminar/1/}, \texttt{/eliminar/2/}, etc.) a partir del \texttt{name} definido en \texttt{urls.py}.
+    \item \texttt{novalidate} en el \texttt{<form>}: desactiva solo el globito básico del navegador para que puedas ver en acción los mensajes de error generados por Python (\texttt{\{\{ campo.errors \}\}}).
+  \end{itemize}
+\end{itemize}
+
+% ---- G. admin.py ----
+\subsubsection*{G. \texttt{catalogo/admin.py}: el panel administrativo automático}
+\begin{lstlisting}[style=python,title={03\_app\_django/catalogo/admin.py}]
+from django.contrib import admin
+from .models import Libro
+
+
+@admin.register(Libro)
+class LibroAdmin(admin.ModelAdmin):
+    """Personaliza cómo se visualizan y buscan los libros en el panel admin."""
+
+    list_display = ("titulo", "autor", "area", "anio", "creado_en")
+    list_filter = ("area", "anio")
+    search_fields = ("titulo", "autor")
+\end{lstlisting}
+
+\begin{itemize}
+  \item \texttt{@admin.register(Libro)}: decorador que registra el modelo \texttt{Libro} dentro del panel administrativo incluido por Django (\texttt{/admin/}).
+  \item \texttt{class LibroAdmin(admin.ModelAdmin):}: hereda de \texttt{ModelAdmin} para personalizar cómo se ven los registros: columnas visibles (\texttt{list\_display}), barra lateral de filtros (\texttt{list\_filter}) y buscador por texto (\texttt{search\_fields}).
+  \item \textbf{Conexión directa con tu proyecto individual:} en el sistema de horarios docentes usarás este mismo panel para administrar cuentas y asignaciones.
+\end{itemize}
+
+% ---- H. tests.py ----
+\subsubsection*{H. \texttt{catalogo/tests.py}: cómo verificar que todo funciona}
+Django incluye la clase \texttt{TestCase} y un navegador simulado (\texttt{self.client}) para comprobar automáticamente que la aplicación responde bien, guarda en una base temporal de prueba, rechaza años fuera de rango, filtra por área, bloquea borrados por \texttt{GET} y exige CSRF. Puedes ejecutar las 7 pruebas con:
+\begin{lstlisting}[style=terminal]
+.\.venv\Scripts\python.exe manage.py test catalogo
+\end{lstlisting}
+
+\subsection{Glosario rápido de clases, librerías y herramientas vistas en Django}
+
+\begin{longtable}{@{}p{4.2cm}p{2.6cm}p{8.8cm}@{}}
+\toprule
+\textbf{Elemento} & \textbf{Dónde aparece} & \textbf{Explicación sencilla}\\\midrule
+\endhead
+\texttt{models.Model} & \texttt{models.py} & Clase base de Django. Al heredar de ella, tu clase Python se convierte en una tabla de SQLite.\\
+\texttt{CharField}, \texttt{IntegerField}, \texttt{DateTimeField} & \texttt{models.py} & Tipos de columnas del modelo: texto con límite, número entero y fecha/hora.\\
+\texttt{choices} y \texttt{get\_<campo>\_display} & \texttt{models.py} / HTML & Restringe un campo a opciones predefinidas y traduce el código interno (\texttt{MAT}) al texto legible (\texttt{Matemática}).\\
+\texttt{forms.ModelForm} & \texttt{forms.py} & Clase base que construye y valida un formulario HTML automáticamente a partir de un modelo.\\
+\texttt{forms.ValidationError} & \texttt{forms.py} & Excepción que detiene el guardado y muestra un mensaje de error claro bajo el campo correspondiente.\\
+\texttt{request} (\texttt{HttpRequest}) & \texttt{views.py} & Objeto que contiene toda la información que envió el navegador (\texttt{method}, \texttt{GET}, \texttt{POST}).\\
+\texttt{render(request, tpl, ctx)} & \texttt{views.py} & Combina una plantilla HTML con un diccionario de datos (\texttt{ctx}) y devuelve la página final.\\
+\texttt{redirect("inicio")} & \texttt{views.py} & Redirige al navegador a otra ruta tras guardar o borrar (patrón Post/Redirect/Get).\\
+\texttt{get\_object\_or\_404} & \texttt{views.py} & Busca un registro por condición; si no existe, devuelve error 404 en vez de fallar.\\
+\texttt{messages} & \texttt{views.py} / HTML & Sistema integrado de avisos temporales (éxito, información o error) tras una acción.\\
+\texttt{@require\_POST} & \texttt{views.py} & Decorador que solo permite ejecutar la vista si la petición llega por método \texttt{POST}.\\
+\texttt{path} e \texttt{include} & \texttt{urls.py} & Asocian direcciones URL a vistas y conectan las rutas de una app con el proyecto principal.\\
+\texttt{admin.ModelAdmin} & \texttt{admin.py} & Clase que configura columnas, filtros y búsqueda del modelo en el panel \texttt{/admin/}.\\
+\texttt{\{\% csrf\_token \%\}} & \texttt{inicio.html} & Token obligatorio de seguridad en formularios \texttt{POST} para prevenir envíos falsificados.\\
+\texttt{\{\% load static \%\}} & \texttt{inicio.html} & Habilita \texttt{\{\% static '...' \%\}} para enlazar archivos CSS o imágenes locales.\\
+\texttt{TestCase} y \texttt{reverse} & \texttt{tests.py} & Herramientas para escribir pruebas automáticas y resolver URLs por su nombre.\\\bottomrule
+\end{longtable}
+
+% ======================== SECCIÓN 5 ========================
+\newpage
+\section{¿Por qué no usamos JavaScript? ¿Y qué papel cumplen librerías como Seaborn?}
+\label{sec:js-seaborn}
+
+Al comenzar en desarrollo web surgen dos dudas muy comunes que vale la pena despejar por completo:
+
+\begin{enumerate}
+  \item \textbf{¿Se necesita JavaScript para crear una aplicación web funcional?} \\
+  \textbf{No para un sitio web tradicional dirigido desde el servidor.} JavaScript se ejecuta dentro del navegador del usuario y sirve para interactividad instantánea sin recargar la página (por ejemplo, arrastrar tarjetas o actualizar un chat en vivo). Sin embargo, con \textbf{HTML + CSS + Django} ya puedes construir aplicaciones completas y útiles: formularios, validaciones seguras, filtros por enlaces \texttt{GET}, mensajes de confirmación, tablas dinámicas, inicio de sesión y paneles administrativos, con \textbf{cero líneas de JavaScript}.
+  \item \textbf{Python tiene librerías visuales como Seaborn o Matplotlib: ¿reemplazan a CSS?} \\
+  \textbf{No.} Es muy importante distinguir dos tipos de ``diseño'':
+  \begin{itemize}
+    \item \textbf{CSS} diseña la \textbf{interfaz de la página web}: encabezados, botones, tipografía, tarjetas, tablas y adaptación a pantallas.
+    \item \textbf{Seaborn / Matplotlib} (en Python) generan \textbf{gráficos estadísticos de datos} (barras, histogramas, dispersión) como imágenes (\texttt{.png} o \texttt{.svg}).
+  \end{itemize}
+\end{enumerate}
+
+\begin{nota}{Dato curioso para el futuro (opcional, NO requerido hoy): ¿se puede mostrar un gráfico de Seaborn en Django sin JavaScript?}
+¡Sí! Como Django corre en Python, una vista podría contar cuántos libros hay por área, dibujar un gráfico de barras con \texttt{seaborn} en memoria (usando \texttt{io.BytesIO}) y enviarlo al navegador como una imagen PNG:
+\begin{lstlisting}[style=python,numbers=none]
+# Ejemplo conceptual OPCIONAL (requiere instalar matplotlib y seaborn):
+# import io, matplotlib; matplotlib.use("Agg")
+# import matplotlib.pyplot as plt, seaborn as sns
+# from django.http import HttpResponse
+#
+# def grafico_areas(request):
+#     buffer = io.BytesIO()
+#     # Aquí Seaborn dibuja el gráfico usando los conteos de Libro.objects...
+#     plt.savefig(buffer, format="png", bbox_inches="tight")
+#     plt.close()
+#     return HttpResponse(buffer.getvalue(), content_type="image/png")
+\end{lstlisting}
+Luego, en HTML bastaría escribir \texttt{<img src="/grafico-areas/" alt="Libros por área">} sin usar nada de JavaScript. En la clase de hoy \textbf{no} instalamos Seaborn para mantener el proyecto ligero, rápido y centrado en entender bien HTML, CSS y Django.
+\end{nota}
+
+% ======================== SECCIÓN 6 ========================
+\newpage
+\section{Guía práctica para la sesión de hoy y resolución de problemas}
+
+\subsection{Secuencia paso a paso para trabajar en clase}
+Sigue esta lista de verificación en orden. Marca cada punto solo cuando lo hayas comprobado en tu navegador:
+
+\begin{enumerate}
+  \item \textbf{Bloque 1 --- Solo HTML (15 min):}
+  \begin{itemize}
+    \item Abre \texttt{01\_solo\_html/index.html} en VS Code y en el navegador.
+    \item Identifica las etiquetas \texttt{<header>}, \texttt{<main>}, \texttt{<table>} y \texttt{<form>}.
+    \item Intenta llenar el formulario y confirma que los datos no se guardan.
+  \end{itemize}
+  \item \textbf{Bloque 2 --- HTML + CSS (20 min):}
+  \begin{itemize}
+    \item Abre \texttt{02\_html\_css/index.html} en el navegador y compáralo con la pestaña del Proyecto 01.
+    \item Revisa la línea \texttt{<link rel="stylesheet" href="estilos.css">} y los atributos \texttt{class="..."}.
+    \item Edita un color o un \texttt{padding} en \texttt{02\_html\_css/estilos.css}, guarda (\textbf{Ctrl + S}) y recarga (\textbf{Ctrl + F5}).
+  \end{itemize}
+  \item \textbf{Bloque 3 --- Django + SQLite (45 min):}
+  \begin{itemize}
+    \item Abre \texttt{03\_app\_django} en VS Code, crea \texttt{.venv}, instala \texttt{requirements.txt}, ejecuta \texttt{manage.py migrate} y \texttt{manage.py runserver}.
+    \item Entra a \texttt{http://127.0.0.1:8000/} y registra \textbf{3 libros} de distintas áreas (por ejemplo, los mismos del Proyecto 01).
+    \item Prueba la \textbf{validación del servidor}: intenta guardar un libro con año \texttt{1800} o título vacío y observa el mensaje rojo generado por \texttt{LibroForm}.
+    \item Prueba los \textbf{filtros por área} (Matemática, Computación, Todas) y observa cómo cambia la URL (\texttt{?area=MAT}).
+    \item \textbf{Comprobación de persistencia:} detén el servidor con \textbf{Ctrl + C}, vuelve a ejecutar \texttt{manage.py runserver}, recarga el navegador y confirma que tus libros siguen allí porque viven en \texttt{db.sqlite3}.
+    \item Prueba el botón \textbf{Eliminar} en un libro de prueba y comprueba el mensaje de confirmación.
+    \item \emph{(Opcional)} Crea una cuenta con \texttt{manage.py createsuperuser} y revisa los registros en el panel \url{http://127.0.0.1:8000/admin/}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Ejercicios guiados de cierre}
+\begin{enumerate}
+  \item \textbf{Comprensión de datos:} explica con tus palabras dónde viven los libros en el Proyecto 01/02 y dónde viven en el Proyecto 03.
+  \item \textbf{Traza completa:} dibuja con flechas qué archivos se ejecutan (en orden) desde que haces clic en \textbf{Guardar libro} hasta que el libro nuevo aparece en la tabla.
+  \item \textbf{Modificación en \texttt{forms.py}:} cambia el rango permitido en \texttt{clean\_anio} para aceptar años desde \texttt{1950} hasta \texttt{2026}, guarda el archivo y comprueba en el navegador que el año \texttt{1920} ahora es rechazado.
+  \item \textbf{Modificación en \texttt{estilos.css}:} en \texttt{03\_app\_django/catalogo/static/catalogo/estilos.css}, cambia el color de fondo de \texttt{.boton} a \texttt{\#087f8c}, guarda y recarga con \textbf{Ctrl + F5}.
+\end{enumerate}
+
+\subsection{Problemas frecuentes y cómo solucionarlos}
+
+\begin{tabularx}{\linewidth}{@{}p{4.6cm}Y@{}}\toprule
+\textbf{Problema o mensaje} & \textbf{Causa y solución inmediata}\\\midrule
+\texttt{No module named 'django'} & No estás usando el Python del entorno virtual. Ejecuta siempre con \texttt{.\textbackslash .venv\textbackslash Scripts\textbackslash python.exe} y revisa que corriste \texttt{pip install -r requirements.txt}.\\
+\texttt{can't open file 'manage.py'} & Tu terminal está en la carpeta equivocada. Abre específicamente la carpeta \texttt{03\_app\_django} en VS Code o muévete con \texttt{cd 03\_app\_django}.\\
+\texttt{no such table: catalogo\_libro} & Faltó crear las tablas en SQLite. Ejecuta \texttt{.\textbackslash .venv\textbackslash Scripts\textbackslash python.exe manage.py migrate}.\\
+\texttt{That port is already in use} & Ya hay otro servidor Django encendido en el puerto 8000. Detén el anterior con \textbf{Ctrl + C} o usa otro puerto: \texttt{manage.py runserver 8001} y entra a \texttt{http://127.0.0.1:8001/}.\\
+\texttt{CSRF verification failed (403)} & Faltó \texttt{\{\% csrf\_token \%\}} dentro del \texttt{<form method="post">} o la pestaña llevaba mucho tiempo abierta; recarga la página antes de reenviar.\\
+Los cambios en CSS no se ven & El navegador guardó la versión antigua en caché. Guarda el archivo (\textbf{Ctrl + S}) y haz recarga forzada con \textbf{Ctrl + F5}.\\\bottomrule
+\end{tabularx}
+
+\end{document}

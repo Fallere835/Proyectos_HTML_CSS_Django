@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca de Aula — HTML + CSS</title>
+    <!-- Esta línea conecta el documento HTML con nuestra hoja de estilos externa -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="etiqueta-curso">Universidad de Los Lagos — Ejemplo 02 (HTML + CSS)</p>
+            <h1>Biblioteca de Aula</h1>
+            <p class="subtitulo">
+                Catálogo de recursos educativos para Pedagogía en Matemática y Computación.
+            </p>
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="#acerca">Acerca de</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#registrar">Registrar libro</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section id="acerca" class="tarjeta">
+            <h2>¿Qué es esta biblioteca?</h2>
+            <p>
+                Esta página contiene exactamente la misma información que el Proyecto 01,
+                pero ahora utiliza una hoja de estilos <strong>CSS</strong> externa
+                (<code>estilos.css</code>) para controlar colores, tipografía, espaciados y bordes.
+            </p>
+            <p>Las áreas disponibles en el catálogo son:</p>
+            <ul class="lista-areas">
+                <li><span class="insignia">Matemática</span></li>
+                <li><span class="insignia">Computación</span></li>
+                <li><span class="insignia">Didáctica</span></li>
+                <li><span class="insignia">Ciencias</span></li>
+            </ul>
+        </section>
+
+        <section id="catalogo" class="tarjeta">
+            <h2>Catálogo de libros</h2>
+            <p class="resumen">Total de libros registrados en esta página fija: <strong>4</strong>.</p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <caption>Libros disponibles en la biblioteca (datos escritos a mano)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Autor o autora</th>
+                            <th scope="col">Área</th>
+                            <th scope="col">Año</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>El diablo de los números</td>
+                            <td>Hans Magnus Enzensberger</td>
+                            <td><span class="insignia">Matemática</span></td>
+                            <td>1997</td>
+                        </tr>
+                        <tr>
+                            <td>Aprende a pensar como un programador con Python</td>
+                            <td>Allen Downey</td>
+                            <td><span class="insignia">Computación</span></td>
+                            <td>2015</td>
+                        </tr>
+                        <tr>
+                            <td>Didáctica de las matemáticas para maestros</td>
+                            <td>Juan D. Godino</td>
+                            <td><span class="insignia">Didáctica</span></td>
+                            <td>2004</td>
+                        </tr>
+                        <tr>
+                            <td>Breve historia del tiempo</td>
+                            <td>Stephen Hawking</td>
+                            <td><span class="insignia">Ciencias</span></td>
+                            <td>1988</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="registrar" class="tarjeta">
+            <h2>Registrar un libro nuevo (ejemplo visual)</h2>
+            <p class="nota-estatica">
+                CSS mejora la apariencia del formulario, pero sigue siendo una página
+                estática: al presionar el botón, los datos no se guardan en ninguna
+                base de datos. En el Proyecto 03 conectaremos este mismo diseño con Django.
+            </p>
+
+            <form action="#" method="get" class="formulario">
+                <div class="campo">
+                    <label for="titulo">Título del libro</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ej: Álgebra lineal aplicada">
+                </div>
+
+                <div class="campo">
+                    <label for="autor">Autor o autora</label>
+                    <input type="text" id="autor" name="autor" placeholder="Ej: Gabriela Soto">
+                </div>
+
+                <div class="campo">
+                    <label for="area">Área temática</label>
+                    <select id="area" name="area">
+                        <option value="MAT">Matemática</option>
+                        <option value="COM">Computación</option>
+                        <option value="DID">Didáctica</option>
+                        <option value="CIE">Ciencias</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="anio">Año de publicación</label>
+                    <input type="number" id="anio" name="anio" value="2024">
+                </div>
+
+                <button type="submit" class="boton">Guardar libro (sin conexión a servidor)</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>Diseño y Programación Web — Proyecto 02: HTML + CSS (sin JavaScript).</p>
+        </div>
+    </footer>
+</body>
+</html>

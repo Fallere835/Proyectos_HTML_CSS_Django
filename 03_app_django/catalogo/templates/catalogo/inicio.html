@@ -1,0 +1,147 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca de Aula — Aplicación Django</title>
+    <!-- Django resuelve la ruta al archivo CSS dentro de static/catalogo/ -->
+    <link rel="stylesheet" href="{% static 'catalogo/estilos.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="etiqueta-curso">Universidad de Los Lagos — Ejemplo 03 (Django + SQLite)</p>
+            <h1>Biblioteca de Aula</h1>
+            <p class="subtitulo">
+                Catálogo dinámico conectado a una base de datos SQLite en Python (sin JavaScript).
+            </p>
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="#acerca">Acerca de</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#registrar">Registrar libro</a>
+                <a href="/admin/">Panel Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Mensajes temporales que envía la vista tras guardar o eliminar -->
+        {% if messages %}
+            {% for mensaje in messages %}
+                <div class="mensaje {{ mensaje.tags }}" role="status">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <section id="acerca" class="tarjeta">
+            <h2>¿Qué cambió en este proyecto?</h2>
+            <p>
+                Conservamos la estructura HTML del Proyecto 01 y los estilos CSS del Proyecto 02,
+                pero ahora <strong>Django</strong> genera las filas de la tabla leyendo la base de
+                datos <code>db.sqlite3</code> y guarda los libros que envíes desde el formulario.
+            </p>
+            <p>Distribución actual del catálogo (calculada en Python):</p>
+            <ul class="lista-areas">
+                {% for item in resumen_areas %}
+                    <li>
+                        <span class="insignia">{{ item.nombre }}: {{ item.cantidad }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section id="catalogo" class="tarjeta">
+            <h2>Catálogo de libros</h2>
+            <p class="resumen">
+                Total de libros guardados en SQLite: <strong>{{ total_general }}</strong>
+                {% if area_seleccionada %}
+                    (mostrando filtro activo: <strong>{{ libros|length }}</strong>).
+                {% endif %}
+            </p>
+
+            <!-- Filtros usando enlaces HTTP GET simples (cero JavaScript) -->
+            <div class="filtros" aria-label="Filtrar libros por área">
+                <a href="{% url 'inicio' %}#catalogo"
+                   class="filtro-enlace {% if not area_seleccionada %}filtro-activo{% endif %}">
+                    Todas ({{ total_general }})
+                </a>
+                {% for item in resumen_areas %}
+                    <a href="{% url 'inicio' %}?area={{ item.codigo }}#catalogo"
+                       class="filtro-enlace {% if area_seleccionada == item.codigo %}filtro-activo{% endif %}">
+                        {{ item.nombre }} ({{ item.cantidad }})
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <caption>Libros consultados en tiempo real desde la base de datos</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Autor o autora</th>
+                            <th scope="col">Área</th>
+                            <th scope="col">Año</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for libro in libros %}
+                            <tr>
+                                <td>{{ libro.titulo }}</td>
+                                <td>{{ libro.autor }}</td>
+                                <td><span class="insignia">{{ libro.get_area_display }}</span></td>
+                                <td>{{ libro.anio }}</td>
+                                <td>
+                                    <form action="{% url 'eliminar_libro' libro.id %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="boton-eliminar">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="estado-vacio">
+                                    Todavía no hay libros para mostrar en esta vista.
+                                    Agrega el primero en el formulario de abajo.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="registrar" class="tarjeta">
+            <h2>Registrar un libro nuevo</h2>
+            <p>
+                Completa los campos y presiona <strong>Guardar libro</strong>. Django validará
+                los datos en el servidor y los guardará en <code>db.sqlite3</code>.
+            </p>
+
+            <form action="{% url 'inicio' %}#registrar" method="post" class="formulario" novalidate>
+                {% csrf_token %}
+                {{ formulario.non_field_errors }}
+
+                {% for campo in formulario %}
+                    <div class="campo">
+                        {{ campo.label_tag }}
+                        {{ campo }}
+                        {{ campo.errors }}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="boton">Guardar libro</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>Diseño y Programación Web — Proyecto 03: Django + SQLite + HTML + CSS (sin JavaScript).</p>
+        </div>
+    </footer>
+</body>
+</html>

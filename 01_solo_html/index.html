@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca de Aula — Solo HTML</title>
+</head>
+<body>
+    <header>
+        <p>Universidad de Los Lagos — Ejemplo 01 (Solo HTML)</p>
+        <h1>Biblioteca de Aula</h1>
+        <p>Catálogo de recursos educativos para Pedagogía en Matemática y Computación.</p>
+        <nav aria-label="Navegación principal">
+            <a href="#acerca">Acerca de</a> |
+            <a href="#catalogo">Catálogo</a> |
+            <a href="#registrar">Registrar libro</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="acerca">
+            <h2>¿Qué es esta biblioteca?</h2>
+            <p>
+                Esta página muestra una versión básica de nuestra biblioteca de aula.
+                Está construida únicamente con <strong>HTML</strong>, el lenguaje que define
+                la estructura y el significado del contenido.
+            </p>
+            <p>Las áreas disponibles en el catálogo son:</p>
+            <ul>
+                <li>Matemática</li>
+                <li>Computación</li>
+                <li>Didáctica</li>
+                <li>Ciencias</li>
+            </ul>
+        </section>
+
+        <section id="catalogo">
+            <h2>Catálogo de libros</h2>
+            <p>Total de libros registrados en esta página fija: <strong>4</strong>.</p>
+
+            <table border="1">
+                <caption>Libros disponibles en la biblioteca (datos escritos a mano)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Autor o autora</th>
+                        <th scope="col">Área</th>
+                        <th scope="col">Año</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>El diablo de los números</td>
+                        <td>Hans Magnus Enzensberger</td>
+                        <td>Matemática</td>
+                        <td>1997</td>
+                    </tr>
+                    <tr>
+                        <td>Aprende a pensar como un programador con Python</td>
+                        <td>Allen Downey</td>
+                        <td>Computación</td>
+                        <td>2015</td>
+                    </tr>
+                    <tr>
+                        <td>Didáctica de las matemáticas para maestros</td>
+                        <td>Juan D. Godino</td>
+                        <td>Didáctica</td>
+                        <td>2004</td>
+                    </tr>
+                    <tr>
+                        <td>Breve historia del tiempo</td>
+                        <td>Stephen Hawking</td>
+                        <td>Ciencias</td>
+                        <td>1988</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="registrar">
+            <h2>Registrar un libro nuevo (ejemplo visual)</h2>
+            <p>
+                En HTML podemos dibujar un formulario con campos y un botón, pero
+                <strong>no puede guardar datos por sí solo</strong> porque no existe
+                un servidor ni una base de datos detrás de esta página.
+            </p>
+
+            <form action="#" method="get">
+                <p>
+                    <label for="titulo">Título del libro:</label><br>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ej: Álgebra lineal aplicada">
+                </p>
+                <p>
+                    <label for="autor">Autor o autora:</label><br>
+                    <input type="text" id="autor" name="autor" placeholder="Ej: Gabriela Soto">
+                </p>
+                <p>
+                    <label for="area">Área temática:</label><br>
+                    <select id="area" name="area">
+                        <option value="MAT">Matemática</option>
+                        <option value="COM">Computación</option>
+                        <option value="DID">Didáctica</option>
+                        <option value="CIE">Ciencias</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="anio">Año de publicación:</label><br>
+                    <input type="number" id="anio" name="anio" value="2024">
+                </p>
+                <p>
+                    <button type="submit">Guardar libro (sin conexión a servidor)</button>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Diseño y Programación Web — Proyecto 01: Solo HTML (sin CSS ni JavaScript).</p>
+    </footer>
+</body>
+</html>

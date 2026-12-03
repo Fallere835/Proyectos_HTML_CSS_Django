@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Hoja de estilos — Proyecto 02: Biblioteca de Aula (HTML + CSS)
+   Paleta institucional inspirada en Universidad de Los Lagos.
+   No se utiliza JavaScript: toda la presentación se resuelve con CSS.
+   ========================================================================== */
+
+/* 1. Regla global para que el ancho incluya relleno (padding) y borde. */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. Estilos generales del cuerpo del documento. */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2d36;
+    background-color: #f0f6f8;
+    line-height: 1.6;
+}
+
+/* 3. Contenedor centrado con ancho máximo para facilitar la lectura. */
+.contenedor {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 4. Encabezado principal. */
+.encabezado {
+    background-color: #174b68;
+    color: #ffffff;
+    padding: 28px 0 22px 0;
+    border-bottom: 4px solid #087f8c;
+}
+
+.etiqueta-curso {
+    margin: 0 0 6px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #cde7ec;
+}
+
+.encabezado h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+}
+
+.subtitulo {
+    margin: 0 0 18px 0;
+    color: #e6f2f5;
+}
+
+/* 5. Barra de navegación dentro del encabezado. */
+.navegacion a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #087f8c;
+    padding: 7px 14px;
+    margin: 0 8px 8px 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.navegacion a:hover,
+.navegacion a:focus-visible {
+    background-color: #065f69;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* 6. Tarjetas blancas para separar visualmente cada sección. */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #cfdce0;
+    border-radius: 8px;
+    padding: 22px;
+    margin: 22px 0;
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+    color: #174b68;
+    border-bottom: 2px solid #e1eef1;
+    padding-bottom: 8px;
+}
+
+/* 7. Lista horizontal de áreas e insignias (etiquetas visuales). */
+.lista-areas {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.insignia {
+    display: inline-block;
+    background-color: #e1eef1;
+    color: #174b68;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.resumen {
+    background-color: #f4f9fa;
+    border-left: 4px solid #087f8c;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+/* 8. Tabla adaptable y legible. */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    text-align: left;
+    font-weight: 600;
+    color: #4b5860;
+    margin-bottom: 8px;
+}
+
+th,
+td {
+    border: 1px solid #cfdce0;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #e1eef1;
+    color: #174b68;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9fbfc;
+}
+
+/* 9. Formulario y nota aclaratoria. */
+.nota-estatica {
+    background-color: #fff8e6;
+    border-left: 4px solid #d4940a;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+}
+
+.formulario {
+    max-width: 520px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #174b68;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #9db2ba;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid #087f8c;
+    border-color: #087f8c;
+}
+
+.boton {
+    background-color: #174b68;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton:hover,
+.boton:focus-visible {
+    background-color: #087f8c;
+    outline: 2px solid #174b68;
+    outline-offset: 2px;
+}
+
+/* 10. Pie de página. */
+.pie {
+    color: #4b5860;
+    font-size: 0.9rem;
+    padding: 10px 0 28px 0;
+}
